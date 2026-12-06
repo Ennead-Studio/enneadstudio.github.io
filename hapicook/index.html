@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HapiCook : recettes végétariennes du monde, guidées pas à pas</title>
+  <meta name="description" content="2 932 recettes végétariennes de 80 cuisines du monde, guidées pas à pas avec minuteurs et réglages robot cuiseur, induction ou four. Menu, liste de courses, sans compte et sans publicité. Gratuit sur Android.">
+  <link rel="canonical" href="https://ennead-studio.github.io/hapicook/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="HapiCook">
+  <meta property="og:title" content="HapiCook : recettes du monde, guidées pas à pas">
+  <meta property="og:description" content="2 932 recettes végétariennes, guidées étape par étape. Menu, courses, réglages robot cuiseur. Gratuit, sans pub.">
+  <meta property="og:url" content="https://ennead-studio.github.io/hapicook/">
+  <meta property="og:image" content="https://ennead-studio.github.io/hapicook/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Hapi l'hippopotame cuisinier à côté d'un dal de lentilles et d'une shakshuka">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="img/icon-192.png">
+  <meta name="theme-color" content="#FFCF4A">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    "name": "HapiCook",
+    "operatingSystem": "Android",
+    "applicationCategory": "LifestyleApplication",
+    "inLanguage": "fr",
+    "description": "Recettes végétariennes du monde entier, guidées pas à pas, avec menu et liste de courses.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+    "downloadUrl": "https://play.google.com/store/apps/details?id=com.ennead.hapicook",
+    "image": "https://ennead-studio.github.io/hapicook/og.jpg",
+    "author": { "@type": "Organization", "name": "Ennead Studio", "url": "https://ennead-studio.github.io/" }
+  }
+  </script>
+  <style>
+    @font-face {
+      font-family: 'Fredoka';
+      src: url('fonts/fredoka-600.woff2') format('woff2');
+      font-weight: 600;
+      font-display: swap;
+    }
+    :root {
+      --vanilla: #FFF6DE;
+      --paper: #FFFFFF;
+      --ink: #35213F;
+      --soft: #6E5A78;
+      --mango: #FFCF4A;
+      --guava: #FF5C8A;
+      --pistachio: #A8E063;
+      --lavender: #B59AFF;
+      --sky: #7FD6FF;
+      --tangerine: #FF9F45;
+      --radius: 22px;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--vanilla);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      font-size: 17px;
+      line-height: 1.6;
+    }
+    h1, h2, h3, .display { font-family: 'Fredoka', system-ui, sans-serif; font-weight: 600; line-height: 1.15; }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; height: auto; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    /* Bandeau studio */
+    .studio-bar { font-size: 14px; padding: 14px 0; color: var(--soft); }
+    .studio-bar a { text-decoration: none; font-weight: 600; }
+    .studio-bar a:hover { text-decoration: underline; }
+
+    /* Bouton cartoon : contour et ombre pleine */
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: 'Fredoka', system-ui, sans-serif; font-weight: 600; font-size: 20px;
+      color: var(--ink); text-decoration: none;
+      background: var(--guava);
+      border: 3px solid var(--ink); border-radius: 18px;
+      padding: 14px 26px;
+      box-shadow: 0 6px 0 var(--ink);
+      transition: transform .12s, box-shadow .12s;
+    }
+    .btn:hover { transform: translateY(2px); box-shadow: 0 4px 0 var(--ink); }
+    .btn:active { transform: translateY(6px); box-shadow: 0 0 0 var(--ink); }
+    .btn:focus-visible { outline: 3px solid var(--sky); outline-offset: 4px; }
+    .btn svg { flex-shrink: 0; }
+
+    /* Accueil */
+    .hero { background: var(--mango); border-bottom: 3px solid var(--ink); }
+    .hero .wrap { display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px; align-items: center; padding-top: 24px; padding-bottom: 56px; }
+    .hero h1 { font-size: clamp(36px, 5.5vw, 58px); margin-bottom: 18px; }
+    .hero .lead { font-size: 20px; max-width: 34em; margin-bottom: 28px; }
+    .hero .meta { margin-top: 18px; font-size: 15px; }
+    .hero .meta strong { font-weight: 700; }
+    .hero-art { position: relative; justify-self: center; }
+    .hero-art .phone { width: 260px; border: 4px solid var(--ink); border-radius: 32px; box-shadow: 10px 10px 0 var(--ink); background: var(--paper); overflow: hidden; }
+    .hero-art .hapi { position: absolute; width: 150px; left: -96px; bottom: -24px; }
+    .tag { display: inline-block; font-family: 'Fredoka', system-ui, sans-serif; font-weight: 600; font-size: 15px; background: var(--paper); border: 2.5px solid var(--ink); border-radius: 999px; padding: 4px 14px; margin-bottom: 18px; }
+
+    /* Plats */
+    section { padding: 64px 0; }
+    .section-title { font-size: clamp(28px, 3.6vw, 38px); margin-bottom: 10px; }
+    .section-lead { color: var(--soft); max-width: 40em; margin-bottom: 32px; }
+    .dishes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .dish { background: var(--paper); border: 3px solid var(--ink); border-radius: var(--radius); box-shadow: 6px 6px 0 var(--ink); overflow: hidden; }
+    .dish img { aspect-ratio: 1; object-fit: cover; width: 100%; border-bottom: 3px solid var(--ink); }
+    .dish div { padding: 12px 14px 14px; }
+    .dish h3 { font-size: 18px; margin-bottom: 4px; }
+    .dish p { font-size: 14px; color: var(--soft); }
+
+    /* Fonctions */
+    .features { background: var(--paper); border-top: 3px solid var(--ink); border-bottom: 3px solid var(--ink); }
+    .features .wrap { max-width: 880px; }
+    .feature { display: grid; grid-template-columns: 240px 1fr; gap: 48px; align-items: center; padding: 28px 0; }
+    .feature + .feature { border-top: 2px dashed rgba(53,33,63,.2); }
+    .feature:nth-child(even) { grid-template-columns: 1fr 240px; }
+    .feature:nth-child(even) .shot { order: 2; }
+    .shot img { border: 3px solid var(--ink); border-radius: 26px; box-shadow: 8px 8px 0 var(--ink); }
+    .feature h3 { font-size: 28px; margin-bottom: 12px; }
+    .feature p { max-width: 32em; margin-bottom: 10px; }
+    .pill { display: inline-block; font-family: 'Fredoka', system-ui, sans-serif; font-weight: 600; font-size: 14px; border: 2.5px solid var(--ink); border-radius: 999px; padding: 2px 12px; margin: 0 6px 12px 0; }
+
+    /* Engagements */
+    .promises { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .promise { background: var(--paper); border: 3px solid var(--ink); border-radius: var(--radius); padding: 22px; box-shadow: 6px 6px 0 var(--ink); }
+    .promise h3 { font-size: 21px; margin-bottom: 8px; }
+    .promise p { font-size: 16px; }
+    .note { margin-top: 28px; font-size: 15px; color: var(--soft); max-width: 46em; }
+
+    /* Appel final */
+    .cta { background: var(--lavender); border-top: 3px solid var(--ink); text-align: center; }
+    .cta img { width: 140px; margin: 0 auto 8px; }
+    .cta h2 { font-size: clamp(28px, 4vw, 42px); margin-bottom: 12px; }
+    .cta p { margin-bottom: 26px; }
+    .cta .small { margin-top: 22px; margin-bottom: 0; font-size: 15px; }
+
+    footer { padding: 28px 0 40px; font-size: 14px; color: var(--soft); }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; }
+    footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+
+    @media (max-width: 860px) {
+      .hero .wrap { grid-template-columns: 1fr; padding-bottom: 48px; }
+      .hero-art { margin-top: 8px; }
+      .hero-art .phone { width: 220px; }
+      .hero-art .hapi { width: 120px; left: -70px; }
+      .dishes { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+      .feature, .feature:nth-child(even) { grid-template-columns: 1fr; gap: 20px; }
+      .feature:nth-child(even) .shot { order: 0; }
+      .shot { max-width: 240px; }
+      .promises { grid-template-columns: 1fr; }
+      .btn { font-size: 18px; padding: 12px 18px; gap: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="studio-bar"><div class="wrap">Une application <a href="/">Ennead Studio</a></div></div>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="tag">2 932 recettes · 80 cuisines</span>
+      <h1>Des recettes du monde, guidées pas à pas.</h1>
+      <p class="lead">Un dal de lentilles ce soir, des lasagnes pour les amis samedi, un dessert pour dimanche. Hapi vous guide étape par étape, prépare le menu et la liste de courses. Toutes les recettes sont végétariennes, et on ne s'en rend même pas compte.</p>
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.ennead.hapicook&amp;referrer=utm_source%3Dennead_site%26utm_medium%3Dweb%26utm_campaign%3Dhapicook_hero">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 20.5v-17c0-.83 1-.95 1.45-.5l14 8.5-14 8.5c-.45.45-1.45.33-1.45-.5z"/></svg>
+        Télécharger sur Google Play
+      </a>
+      <p class="meta"><strong>Android</strong> · gratuit · sans compte · sans publicité</p>
+    </div>
+    <div class="hero-art">
+      <img class="phone" src="img/03-fiche-recette.webp" width="540" height="1115" alt="Fiche d'une ratatouille en confit lent dans HapiCook : photo, temps de préparation et de cuisson, calories par part, bouton « Lancer la recette »">
+      <img class="hapi" src="img/hapi.webp" width="360" height="360" alt="">
+    </div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <h2 class="section-title">Le tour du monde depuis sa cuisine</h2>
+      <p class="section-lead">Des plats du quotidien, des cuisines d'ailleurs, des desserts et des repas de fête. Chaque recette a sa photo, ses ingrédients et ses étapes détaillées.</p>
+      <div class="dishes">
+        <article class="dish">
+          <img src="img/dal_tadka.webp" width="480" height="480" alt="Dal de lentilles corail dans un bol, avec du pain naan" loading="lazy">
+          <div><h3>Dal tadka</h3><p>Inde · 45 min</p></div>
+        </article>
+        <article class="dish">
+          <img src="img/shakshuka.webp" width="480" height="480" alt="Shakshuka : œufs pochés dans une sauce tomate épicée" loading="lazy">
+          <div><h3>Shakshuka</h3><p>Liban · 35 min</p></div>
+        </article>
+        <article class="dish">
+          <img src="img/bibimbap_vegetarien.webp" width="480" height="480" alt="Bibimbap : bol de riz garni de légumes et d'un œuf" loading="lazy">
+          <div><h3>Bibimbap</h3><p>Corée · 50 min</p></div>
+        </article>
+        <article class="dish">
+          <img src="img/esquites.webp" width="480" height="480" alt="Esquites : maïs crémeux à la mexicaine dans un gobelet" loading="lazy">
+          <div><h3>Esquites</h3><p>Mexique · 30 min</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="wrap">
+      <div class="feature">
+        <div class="shot"><img src="img/05-guidage.webp" width="540" height="1115" alt="Étape 2 sur 10 d'une recette : ingrédients de l'étape, consigne et astuce de Hapi" loading="lazy"></div>
+        <div>
+          <span class="pill" style="background:var(--guava)">Pas à pas</span>
+          <h3>Guidé, avec ou sans robot</h3>
+          <p>Une étape à la fois, avec les ingrédients de l'étape sous les yeux et un minuteur quand il en faut un. Selon la recette, les réglages sont indiqués pour le robot cuiseur, l'induction ou le four.</p>
+          <p>Un mot vous échappe ? Le dictionnaire de cuisine et les fiches d'ingrédients sont à un geste.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="shot"><img src="img/06-menu.webp" width="540" height="1115" alt="Menu de deux recettes pour six personnes, avec un bouton Cuisiner et un bouton panier pour chaque plat" loading="lazy"></div>
+        <div>
+          <span class="pill" style="background:var(--pistachio)">Menu et courses</span>
+          <h3>Du menu aux courses, puis aux invités</h3>
+          <p>Ajoutez des recettes au menu, choisissez le nombre de parts : les quantités suivent et la liste de courses se prépare toute seule.</p>
+          <p>Envoyez le menu ou la liste à vos proches en un geste, par la messagerie de votre choix.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="shot"><img src="img/04-nutrition.webp" width="540" height="1115" alt="Valeurs nutritionnelles d'une part : 304 kcal, repère d'équilibre A, vitamines et minéraux principaux" loading="lazy"></div>
+        <div>
+          <span class="pill" style="background:var(--sky)">Repères</span>
+          <h3>Choisir en connaissance de cause</h3>
+          <p>Estimations nutritionnelles par portion et repère d'équilibre de A à E. Déclarez vos allergènes : les recettes concernées sont écartées et des substitutions sont proposées.</p>
+          <p>Ces indications sont informatives : vérifiez toujours les ingrédients et les étiquettes de vos produits.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="section-title">Ce que HapiCook ne fait pas</h2>
+      <p class="section-lead">Une application de cuisine n'a pas besoin de vous suivre.</p>
+      <div class="promises">
+        <div class="promise">
+          <h3>Pas de compte</h3>
+          <p>On installe et on cuisine. Favoris, menus, courses et carnet restent sur votre téléphone.</p>
+        </div>
+        <div class="promise">
+          <h3>Pas de publicité</h3>
+          <p>Aucune annonce et aucun identifiant publicitaire. Vos données ne sont ni vendues ni partagées.</p>
+        </div>
+        <div class="promise">
+          <h3>Pas besoin de réseau</h3>
+          <p>Les recettes se lisent hors connexion. Les photos se téléchargent au premier affichage, puis restent en mémoire.</p>
+        </div>
+      </div>
+      <p class="note">Les photos des recettes sont des illustrations générées par IA : elles montrent le plat attendu, pas un essai réalisé en cuisine. <a href="privacy-policy">Politique de confidentialité</a>.</p>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <img src="img/hapi.webp" width="360" height="360" alt="">
+      <h2>Qu'est-ce qu'on mange ce soir ?</h2>
+      <p>Hapi a une idée. Gratuit, sans compte, sans publicité.</p>
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.ennead.hapicook&amp;referrer=utm_source%3Dennead_site%26utm_medium%3Dweb%26utm_campaign%3Dhapicook_footer">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 20.5v-17c0-.83 1-.95 1.45-.5l14 8.5-14 8.5c-.45.45-1.45.33-1.45-.5z"/></svg>
+        Télécharger sur Google Play
+      </a>
+      <p class="small">Disponible sur Android. Pas encore sur iPhone.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Ennead Studio · Paris</span>
+    <nav aria-label="Liens">
+      <a href="privacy-policy">Confidentialité</a>
+      <a href="mailto:ennead.studio@gmail.com">Contact</a>
+      <a href="/">Ennead Studio</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>
